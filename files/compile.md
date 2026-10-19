@@ -29,33 +29,27 @@ git clone https://github.com/brndnmtthws/conky.git
 ```shell
 mkdir build && cd build
 ```
-4. Run `cmake ../`
-5. Chage `conky/build/CMakeCache.txt`  (line 138) with setting `BUILD_WLAN:BOOL=ON`
-6. Add into `conky/cmake/ConkyPlatformChecks.cmake` (line 275, **WLAN section**)
+4. Configure the build with the **Wi-Fi** feature enabled (since Conky 1.25 `iwlib.h` is detected without any patches):
 ```shell
-set(IWLIB_H "/usr/include/iwlib.h")
+cmake -DBUILD_WLAN=ON ../
 ```
-7. Run 
+It may need to add something like this to cmake if it couldn't find freetype library:
 ```shell
-cmake ../
+cmake -DBUILD_WLAN=ON -DFREETYPE_INCLUDE_DIR_freetype2=/usr/include/freetype2 ../
 ```
-(to apply changes). It may need to add something like this to cmake if it couldn't find freetype library:
-```shell
-cmake -DFREETYPE_INCLUDE_DIR_freetype2=/usr/include/freetype2 ../
-```
-8. Make application with command 
+5. Make application with command 
 ```shell
 make
 ```
-9. ❗ Test it!
+6. ❗ Test it (the built binary is in `src/`)!
 ```shell
-conky -c <path_to_config_file>
+./src/conky -c <path_to_config_file>
 ```
-10. Install application into system
+7. Install application into system
 ```shell
 sudo make install
 ```
-11. Clean (ap to you)
+8. Clean (ap to you)
 ```shell
 make clean
 ```
