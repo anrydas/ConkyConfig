@@ -18,7 +18,7 @@ A ready-to-use Conky config that shows the main system parameters on the desktop
 - total **RAM** and **SWAP** usage
 - [temperature](#Temperature) of **CPU, GPU, HDD** with **gradient** graph - ❗ it works fine with **1.18.1_pre version**, old versions may not show gradient
 - [storage](#Storage) usage, **I/O read/write**, upto 2 mounted disks shows, plus removable drives
-- network statistics for **Wired** and/or **Wireless** with Down/Up info and current **Wi-Fi** info
+- [network](#Network): only active local IPs, **VPN** address when connected, statistics for **Wired** and/or **Wireless** with Down/Up info and current **Wi-Fi** info
 - overall **Top** processes and separate using **CPU/MEM/IO**
 - [alternative layouts](#Variants): dense table, minimal lines, graph grid
 
@@ -52,6 +52,10 @@ A ready-to-use Conky config that shows the main system parameters on the desktop
 **_Two fixed disks via `template0` and removable drives `/dev/sdb`, `/dev/sdc` via `template1`_**
 - `get_usb.sh <device>` prints mount name, partition, size and usage of every partition of the device
 
+#### Network<a id='Network' />
+**_Local IPs of active physical interfaces only (no loopback, docker, bridges), external IP, VPN line_**
+- `get_vpn.sh` prints `IP (interface)` of every active VPN (point-to-point interface: WireGuard, OpenVPN tun, PPP); the VPN line is shown only while a VPN is up
+
 #### Variants<a id='Variants' />
 **_Alternative configs in `variants/` with more information in a laconic view_**
 - `conky_dense.conf` – monospace table: per-core load and frequency, governor, all temperatures, battery draw and health, every mount point, gateway, TCP connections, top by CPU/MEM/IO/time
@@ -60,9 +64,9 @@ A ready-to-use Conky config that shows the main system parameters on the desktop
 - run: `conky -c variants/<name>.conf`
 
 ### 🚀 Running
-Copy `conky.conf`, `get_bat.sh` and `get_usb.sh` into `~/.config/conky/` or run conky with another config path (in that case make sure the paths to `get_bat.sh` and `get_usb.sh` in `conky.conf` are absolute):
+Copy `conky.conf`, `get_bat.sh`, `get_usb.sh` and `get_vpn.sh` into `~/.config/conky/` or run conky with another config path (in that case make sure the paths to the scripts in `conky.conf` are absolute):
 ```shell
-cp conky.conf get_bat.sh get_usb.sh ~/.config/conky/   # install
+cp conky.conf get_*.sh ~/.config/conky/   # install
 conky -d -c <path_to_conky.conf_file>                   # run as daemon
 ```
 
